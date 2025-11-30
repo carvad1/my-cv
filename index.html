@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Резюме — Ярослав Воронцов</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+  --accent:#4da9ff;
+  --accent-alt:#6ce6c3;
+  --bg:#f7f9fc;
+  --text:#1a1a1a;
+  --muted:#5a6a7b;
+  --card:#ffffff;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html, body {
+  height: 100%;
+  min-height: 100vh;
+}
+body {
+  font-family:"Inter",sans-serif;
+  background:radial-gradient(circle at 50% 50%, #f3f7fc, #e9f3ff);
+  color:var(--text);
+  opacity:0;
+  transition:opacity 0.8s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+body.loaded{opacity:1;}
+
+#parallax-bg {
+  position:fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:radial-gradient(circle,#e2f2ff,#ffffff);
+  z-index:-1;
+  transition:transform .1s ease-out;
+  will-change:transform;
+}
+
+#preloader {
+  position:fixed;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 50%, #e7f2ff, #f7f9fc 90%);
+  overflow:hidden;
+  z-index:999;
+  transition:opacity .6s ease, visibility .6s ease;
+}
+#preloader.hidden {opacity:0;visibility:hidden;}
+
+#preloader::before,
+#preloader::after {
+  content:"";
+  position:absolute;inset:0;
+  background:radial-gradient(circle,rgba(77,169,255,0.18) 0%,transparent 70%);
+  filter:blur(60px);
+  animation:wave 2.2s ease-in-out infinite alternate;
+}
+#preloader::after {
+  animation-delay:1s;
+  background:radial-gradient(circle,rgba(108,230,195,0.18) 0%,transparent 70%);
+}
+@keyframes wave {
+  from {transform:scale(1) rotate(0deg);}
+  to {transform:scale(1.2) rotate(180deg);}
+}
+.loader-logo {
+  position:relative;
+  font-size:48px;
+  font-weight:700;
+  color:var(--accent);
+  letter-spacing:2px;
+  text-shadow:0 0 10px rgba(108,230,195,0.7);
+  animation:glow 1.5s ease-in-out infinite alternate;
+  z-index:2;
+}
+@keyframes glow {
+  from {opacity:.8;transform:scale(1);}
+  to   {opacity:1;transform:scale(1.05);}
+}
+
+.wrapper {
+  max-width:980px;
+  width: 100%;
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:0 10px 40px rgba(0,0,0,0.05);
+  overflow:hidden;
+  display:flex;
+  flex-wrap:wrap;
+  backdrop-filter:blur(6px);
+  transition: transform .15s ease;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+.sidebar {
+  flex:1 1 270px;
+  background:linear-gradient(160deg,#f2f7ff,#eaf9f5);
+  padding:25px 20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  animation: fadeUp .8s ease forwards;
+  opacity: 0;
+}
+
+.sidebar h1 {
+  font-size:20px;
+  text-align:center;
+  margin:0 0 4px;
+}
+
+.sidebar h2 {
+  font-size:13px;
+  color:var(--muted);
+  margin:0 0 20px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+.contact-list {
+  list-style:none;
+  width:100%;
+  margin-bottom:25px;
+}
+.contact-list li {
+  display:flex;
+  align-items:center;
+  font-size:14px;
+  color:var(--muted);
+  margin:10px 0;
+}
+.contact-list i {
+  width:22px;
+  color:var(--accent);
+  font-size:16px;
+  margin-right:8px;
+}
+
+.skills {
+  width:100%;
+  margin-bottom: 25px;
+}
+.skills h3 {
+  user-select: none;
+  font-size:13px;
+  text-transform:uppercase;
+  color:var(--accent);
+  letter-spacing:1px;
+  margin-bottom:12px;
+}
+
+.skills-grid {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.skill-tag {
+  background: linear-gradient(135deg, var(--accent), var(--accent-alt));
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  transition:.2s;
+}
+.skill-tag:hover { transform:scale(1.1); }
+
+.interests {
+  width:100%;
+}
+.interests h3 {
+  font-size:13px;
+  text-transform:uppercase;
+  color:var(--accent);
+  letter-spacing:1px;
+  margin-bottom:12px;
+}
+
+.interests-grid {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.interest-tag {
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  transition:.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.interest-tag:hover { transform:scale(1.1); }
+
+.main {
+  flex:2 1 520px;
+  padding:30px 25px;
+  animation: fadeUp .8s ease forwards;
+  opacity: 0;
+}
+
+h3 {
+  user-select:none;
+  color:var(--accent);
+  text-transform:uppercase;
+  font-size:14px;
+  letter-spacing:1px;
+  margin:25px 0 12px;
+}
+p,li{color:var(--muted);font-size:15px;line-height:1.6;}
+ul{padding-left:18px;margin-top:8px;}
+
+.btn {
+  background:var(--accent);
+  color:#fff;
+  padding:12px 20px;
+  border-radius:10px;
+  font-weight:600;
+  cursor:pointer;
+  margin-top:20px;
+  transition:.3s;
+  border: none;
+  width: 100%;
+  font-size: 16px;
+}
+.btn:hover{background:var(--accent-alt);transform:translateY(-2px);}
+
+/* КОМПАКТНАЯ БЛАГОДАРНОСТЬ */
+.thanks-block {
+  margin-top: 25px;
+  padding: 15px;
+  background: linear-gradient(135deg, rgba(77, 169, 255, 0.05), rgba(108, 230, 195, 0.05));
+  border-radius: 8px;
+  border-left: 3px solid var(--accent);
+  text-align: center;
+}
+
+.thanks-block p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  color: var(--muted);
+}
+
+.modal {
+  position:fixed;inset:0;background:rgba(0,0,0,0.4);
+  display:flex;align-items:center;justify-content:center;
+  visibility:hidden;opacity:0;
+  transition:opacity .3s ease;
+  z-index: 1000;
+  padding: 15px;
+}
+.modal.active{visibility:visible;opacity:1;}
+.modal-content {
+  background:var(--card);
+  padding:25px;
+  border-radius:12px;
+  width:100%;
+  max-width:300px;
+  text-align:center;
+  position:relative;
+}
+.close {
+  position:absolute;top:10px;right:16px;font-size:18px;border:none;background:none;cursor:pointer;color:var(--muted);
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+#glow-circle {
+  position:fixed;
+  width:200px;
+  height:200px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(108,230,195,0.15), transparent 70%);
+  pointer-events:none;
+  z-index:-1;
+  transition:transform 0.1s ease-out;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+}
+
+.content-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* МОБИЛЬНЫЕ СТИЛИ */
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+    overflow-y: auto;
+    height: auto;
+    min-height: 100vh;
+    justify-content: flex-start;
+  }
+  
+  .wrapper {
+    flex-direction: column;
+    margin: 10px 0;
+  }
+  
+  .sidebar, .main {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+  
+  .sidebar {
+    padding: 20px 15px;
+  }
+  
+  .main {
+    padding: 20px 15px;
+  }
+  
+  .skills-grid, .interests-grid {
+    justify-content: center;
+  }
+  
+  .skill-tag, .interest-tag {
+    font-size: 13px;
+    padding: 8px 14px;
+  }
+  
+  h3 {
+    margin: 20px 0 10px;
+    text-align: center;
+  }
+  
+  .btn {
+    padding: 14px 20px;
+    font-size: 16px;
+  }
+  
+  .contact-list li {
+    font-size: 15px;
+    justify-content: center;
+  }
+  
+  #parallax-bg {
+    display: none; /* Отключаем параллакс на мобильных для производительности */
+  }
+  
+  .wrapper {
+    transform: none !important; /* Отключаем 3D-эффект на мобильных */
+  }
+  
+  #glow-circle {
+    display: none; /* Отключаем свечение на мобильных */
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar h1 {
+    font-size: 18px;
+  }
+  
+  .sidebar h2 {
+    font-size: 12px;
+  }
+  
+  .main {
+    padding: 15px 12px;
+  }
+  
+  p, li {
+    font-size: 14px;
+  }
+  
+  .skill-tag, .interest-tag {
+    font-size: 12px;
+    padding: 7px 12px;
+  }
+  
+  .btn {
+    padding: 12px 16px;
+    font-size: 15px;
+  }
+  
+  .modal-content {
+    padding: 20px 15px;
+  }
+}
+
+/* Отключение анимаций для пользователей, предпочитающих уменьшенное движение */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+<div id="parallax-bg"></div>
+
+<div id="preloader"><div class="loader-logo">YV</div></div>
+
+<div class="content-container">
+  <div class="wrapper">
+    <aside class="sidebar">
+      <h1>Ярослав Воронцов</h1>
+      <h2>Системный аналитик</h2>
+
+      <ul class="contact-list">
+        <li><i class="fa-solid fa-location-dot"></i>Минск</li>
+        <li><i class="fa-solid fa-cake-candles"></i>17.08.2005</li>
+      </ul>
+
+      <div class="skills">
+        <h3>Навыки и инструменты</h3>
+        <div class="skills-grid">
+          <div class="skill-tag">Jira</div>
+          <div class="skill-tag">BPMN</div>
+          <div class="skill-tag">SQL</div>
+          <div class="skill-tag">JavaScript</div>
+          <div class="skill-tag">Python</div>
+          <div class="skill-tag">C++</div>
+          <div class="skill-tag">REST</div>
+          <div class="skill-tag">Kafka</div>
+          <div class="skill-tag">XML</div>
+          <div class="skill-tag">HTML</div>
+          <div class="skill-tag">JSON</div>
+          <div class="skill-tag">Git</div>
+          <div class="skill-tag">Figma</div>
+          <div class="skill-tag">Swagger</div>
+          <div class="skill-tag">Agile</div>
+          <div class="skill-tag">Scrum</div>
+        </div>
+      </div>
+
+      <!-- БЛОК ИНТЕРЕСОВ -->
+      <div class="interests">
+        <h3>Интересы</h3>
+        <div class="interests-grid">
+          <div class="interest-tag">
+            <i class="fa-solid fa-dumbbell"></i>Спорт
+          </div>
+          <div class="interest-tag">
+            <i class="fa-solid fa-table-tennis-paddle-ball"></i>Теннис
+          </div>
+          <div class="interest-tag">
+            <i class="fa-solid fa-guitar"></i>Игра на гитаре
+          </div>
+          <div class="interest-tag">
+            <i class="fa-solid fa-music"></i>Музыка
+          </div>
+          <div class="interest-tag">
+            <i class="fa-solid fa-sliders"></i>Звукоинженерия
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <h3>О себе</h3>
+      <p>Бывший разработчик, которому стало интереснее разбираться в логике бизнеса, архитектуре и аналитике. Думаю системно, люблю порядок в данных и документации. Быстро учусь и готов браться за любую задачу, чтобы стать сильным аналитиком.</p>
+
+      <h3>Образование</h3>
+      <p><b>Инженер-программист</b><br>Белорусский государственный университет — окончание в 2027 году</p>
+
+      <h3>Проекты</h3>
+      <ul>
+        <li><b>Pet-проект "StudyFlow"</b> — система управления учебными задачами. Подготовил User Stories и Use Cases, сформировал требования. Создал BPMN-модели AS-IS / TO-BE, ERD и структуру базы данных. Спроектировал REST-API, структуру ответов и прототип интерфейса.</li>
+
+        <li>Мини-проекты на Python и JavaScript — интеграции с API, работа с SQL.</li>
+      </ul>
+
+      <button class="btn" id="contactBtn"><i class="fa-solid fa-paper-plane"></i> Связаться</button>
+
+      <!-- КОМПАКТНАЯ БЛАГОДАРНОСТЬ -->
+      <div class="thanks-block">
+        <p>Спасибо за просмотр! Буду рад пообщаться на собеседовании.</p>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="modal" id="contactModal">
+  <div class="modal-content">
+    <button class="close" id="closeModal">&times;</button>
+    <h4>Контакты</h4>
+    <p><i class="fa-solid fa-envelope"></i> login12311@tut.by</p>
+    <p><i class="fa-brands fa-telegram"></i> @olqass</p>
+    <p><i class="fa-solid fa-phone"></i> +375 29 335 88 15</p>
+  </div>
+</div>
+
+<script>
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.body.classList.add('loaded');
+    document.getElementById('preloader').classList.add('hidden');
+  },400);
+});
+
+const modal=document.getElementById('contactModal');
+document.getElementById('contactBtn').onclick=()=>modal.classList.add('active');
+document.getElementById('closeModal').onclick=()=>modal.classList.remove('active');
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('active');});
+
+// Отключаем сложные анимации на мобильных устройствах
+if (window.innerWidth > 768) {
+  const bg=document.getElementById("parallax-bg");
+  const card=document.querySelector(".wrapper");
+
+  const glow=document.createElement("div");
+  glow.id="glow-circle";
+  document.body.appendChild(glow);
+
+  glow.style.opacity = "0";
+  setTimeout(() => {
+    glow.style.opacity = "1";
+  }, 500);
+
+  document.addEventListener("mousemove",(e)=>{
+    const x=(e.clientX/window.innerWidth - 0.5);
+    const y=(e.clientY/window.innerHeight - 0.5);
+    
+    // УВЕЛИЧЕННЫЕ ЗНАЧЕНИЯ ДЛЯ БОЛЕЕ ЗАМЕТНОГО ЭФФЕКТА
+    const tiltX = Math.max(Math.min(y * 15, 15), -15); // Увеличено с 8 до 15
+    const tiltY = Math.max(Math.min(x * 15, 15), -15); // Увеличено с 8 до 15
+
+    // УВЕЛИЧЕННОЕ СМЕЩЕНИЕ ФОНА
+    bg.style.transform=`translate(${x*60}px,${y*60}px)`; // Увеличено с 30 до 60
+    
+    // УВЕЛИЧЕННЫЙ НАКЛОН КАРТОЧКИ
+    card.style.transform=`rotateY(${tiltY}deg) rotateX(${-tiltX}deg)`;
+    
+    // БОЛЕЕ ЗАМЕТНОЕ ПЕРЕМЕЩЕНИЕ СВЕЧЕНИЯ
+    glow.style.transform=`translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%) scale(1.2)`; // Добавлен scale
+  });
+
+  document.addEventListener("mouseleave",()=>{
+    glow.style.opacity = "0";
+    glow.style.transform = 'translate(-50%, -50%) scale(1)'; // Возвращаем исходный размер
+    card.style.transform = 'rotateY(0deg) rotateX(0deg)';
+  });
+
+  document.addEventListener("mouseenter",()=>{
+    glow.style.opacity = "1";
+  });
+
+  window.addEventListener('resize', () => {
+    card.style.transform = 'rotateY(0deg) rotateX(0deg)';
+  });
+}
+</script>
+</body>
+</html>
